@@ -1,1 +1,0 @@
-並發(Concurrency)是兩個或多個任務可以同時運行的概念。在 java 中是使用 `thread` 來實作。
