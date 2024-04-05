@@ -125,3 +125,6 @@ Thread Pool 是一組已建立且隨時可用的線程。好處有
 
 是一個非同步任務執行引擎。一般來說，ExecutorService 會自動提供一個 Thread Pool 和一個用於向其指派任務的 API。這個功能提供了一種非同步執行任務並傳回結果的方式，與執行緒相比要簡單得多。
 
+![](https://media.licdn.com/dms/image/D4E12AQF154MYotES_Q/article-cover_image-shrink_720_1280/0/1658029194332?e=1717632000&v=beta&t=ZWW4_8pQeVuhRpuJxQu6IMI7bzoHvHPikkuPveBE6N0)
+
+任何時候客戶端向 ExecutorService 提交任務，該任務都將放置在工作佇列(Task Queue)中。一旦工作被放入工作佇列中，會產生一個 Future 物件。Thread Pool 中的一個執行緒就會取出該任務並執行任務，並將結果放入完成佇列(圖中未提及)中，然後客戶端使用 Future 從中讀取結果。這是 ExecutorService 、Thread Pool 和 Future 如何在 Java 協同工作中提供基於任務的並行性。
