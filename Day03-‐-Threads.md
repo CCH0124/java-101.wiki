@@ -1,0 +1,115 @@
+## 建立一個 Thread
+1. 創建
+```java
+// 創建
+        Thread t = new Thread("t1"){
+            @Override
+            public void run() {
+                // TODO Auto-generated method stub
+                // Create Task
+                log.debug("Hello");
+            }
+        };
+// 執行
+        t.start();
+// 2021-07-03 21:32:08 DEBUG [t1] c.ThreadTest - Hello  
+// 2021-07-03 21:32:08 DEBUG [main] c.ThreadTest - Main Running
+```
+
+2. Runnable 和 Thread
+
+將線程(Thread)和執行任務(Runnable)分開
+
+```java
+public class RunnableExample {
+    public static void main(String[] args) {
+        Runnable runnable = new Runnable(){
+            @Override
+            public void run() {
+                log.info("Runnable...");
+            }
+        };
+
+        Thread t = new Thread(runnable, "t1");
+
+        t.start();
+
+        log.info("Main ...");
+    }
+}
+
+//[main] INFO c.RunnableTest - Main ...
+//[t1] INFO c.RunnableTest - Runnable...
+```
+
+Thread 與 Runnable 關係
+
+- Runnable 更容易和高等級 API 配合
+- Runnable 脫離 Thread 繼層體系會更靈活
+
+3. lambda
+
+```java
+public class LambdaExample {
+    public static void main(String[] args) {
+        Runnable r = () -> log.info("Lambda example 1...");
+        Thread t = new Thread(r, "lambda01");
+        t.start();
+
+        Thread t2 = new Thread(() -> {log.info("Lambda example 2");}, "lambda02");
+        t2.start();
+    }
+}
+//[lambda01] INFO c.LambdaTest - Lambda example 1...
+//[lambda02] INFO c.LambdaTest - Lambda example 2
+```
+
+4. FutureTask 配合 Thread
+
+FutureTask 可以接收 Callable 類型參數，用來處裡有返回結果的情況。
+
+```java
+public class FutureTaskExample {
+    public static void main(String[] args) throws InterruptedException, ExecutionException {
+        FutureTask<Integer> task = new FutureTask<>(
+                new Callable<Integer>() {
+
+                    @Override
+                    public Integer call() throws Exception {
+                        // TODO Auto-generated method stub
+                        log.info("running...");
+                        Thread.sleep(1000);
+
+                        return 100;
+                    }
+                }
+        );
+        Thread t = new Thread(task, "FutureTaskTest");
+        t.start();
+        log.info("Get: {}", task.get());
+    }
+}
+//[FutureTaskTest] INFO c.FutureTaskTest - running...
+//[main] INFO c.FutureTaskTest - Get: 100
+```
+
+## 原理之線程運行
+
+### stack 與  stack frame 
+`JVM` 由堆、棧、方法區所組成，其中線程就是儲存在棧中。每個線程啟動後，虛擬機就會分配一塊棧記憶體
+- 每個 stack 由多個 `stack frame` 組成，對應著每次方法調用十所佔用內存
+- 每個線程只能有一個活動 `stack frame`，對應著當前正在執行的那個方法
+>每個線程都有自己的 `stack` 而互不干擾
+
+### Thread Context Switch
+
+可能因某種原因導致當前 CPU 步在執行當前的線程，轉而執行另一個線程。原因可能是
+- 線程的 CPU 時間片使用完了
+- 垃圾回收
+- 有更高優先級的線程需要處裡
+- 線程自行調用 `sleep`、`yield`、`wait`、`join`、`park`、`synchronized`、`lock` 等方法
+
+只要觸發 `Context Switch`，作業系統就會保存當前的線程狀態，並透過 `Program Counter Register` 恢復要執行的線程狀態。該狀態會包含程式計數器、虛擬機中每個 `Stack Frame` 訊息（局部變量、返回地址等）。頻繁切換 `Context Switch` 會有性能的影響。
+
+
+
