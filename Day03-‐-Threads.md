@@ -112,3 +112,16 @@ public class FutureTaskExample {
 只要觸發 `Context Switch`，作業系統就會保存當前的線程狀態，並透過 `Program Counter Register` 恢復要執行的線程狀態。該狀態會包含程式計數器、虛擬機中每個 `Stack Frame` 訊息（局部變量、返回地址等）。頻繁切換 `Context Switch` 會有性能的影響。
 
 ## Thread Pool
+
+Thread Pool 是一組已建立且隨時可用的線程。好處有
+- 不需要手動 create、start 或 join 執行緒
+- 在應用程式中實現並發
+
+下圖為一個示意圖，大小為 3 個執行緒，任務佇列為 5 個 Runnable 物件
+
+![geeksforgeeks](https://media.geeksforgeeks.org/wp-content/uploads/Thread_Pool.jpg)
+
+## ExecutorService
+
+是一個非同步任務執行引擎。一般來說，ExecutorService 會自動提供一個 Thread Pool 和一個用於向其指派任務的 API。這個功能提供了一種非同步執行任務並傳回結果的方式，與執行緒相比要簡單得多。
+
