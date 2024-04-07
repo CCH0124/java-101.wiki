@@ -128,3 +128,34 @@ Thread Pool 是一組已建立且隨時可用的線程。好處有
 ![](https://media.licdn.com/dms/image/D4E12AQF154MYotES_Q/article-cover_image-shrink_720_1280/0/1658029194332?e=1717632000&v=beta&t=ZWW4_8pQeVuhRpuJxQu6IMI7bzoHvHPikkuPveBE6N0)
 
 任何時候客戶端向 ExecutorService 提交任務，該任務都將放置在工作佇列(Task Queue)中。一旦工作被放入工作佇列中，會產生一個 Future 物件。Thread Pool 中的一個執行緒就會取出該任務並執行任務，並將結果放入完成佇列(圖中未提及)中，然後客戶端使用 Future 從中讀取結果。這是 ExecutorService 、Thread Pool 和 Future 如何在 Java 協同工作中提供基於任務的並行性。
+
+總體 `ExecutorService` 工作流程
+1. 提交 1 或多個任務並傳回這些任務的 Future 物件
+2. 管理任務和執行程式服務本身的生命週期，例如中斷池中的工作執行緒。 
+3. ExecutorService 實例可以處於三種狀態之一 
+- Running：透過工廠方法創建後
+- Shutting Down：正常或突然關閉後
+- Terminated：任務已經完成
+
+## Fork/Join
+繼層 `ExecutorService`，設計於資料並行(Data Parallelism)。`ExecutorService` 設計於任務並行。
+
+### 資料並行
+給定其中的任務接著被遞歸分割成子任務單元，它達到最小可能的大小並並行執行這些任務。
+
+![](https://media.geeksforgeeks.org/wp-content/uploads/20210404122934/forkjoin.png)
+
+1. 將任務拆分為子任務
+2. 並行解決子任務
+- 子任務可以在不同的核心上並行運行
+- 子任務也可以在單一核心上的不同執行緒中並發運行
+3. 等待他們完成 
+- `join()` 等待子任務完成 
+4. 合併結果。 
+- 任務使用對 `join()` 的呼叫將子任務結果合併在一起
+
+下圖為計算 0 到 100000 的合
+
+![](https://miro.medium.com/v2/resize:fit:828/format:webp/0*jGcubtoSrD2zWZfr.png) 
+
+From https://medium.com/@cs.vivekgupta/overview-of-fork-join-framework-core-of-parallelism-in-java-35f4a4cc8c3b
