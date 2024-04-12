@@ -1,1 +1,4 @@
-`supplySync`
+- `supplySync`
+  - Factory Method
+- `thenAccept()`
+  - CompletionStage method
