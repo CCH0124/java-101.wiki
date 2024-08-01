@@ -26,6 +26,9 @@ public static <T, G> List<G> fromArrayToList(T[] a, Function<T, G> mapperFunctio
 ```
 
 >請注意，Oracle 建議使用大寫字母來表示泛型類型，並選擇更具描述性的字母來表示正式類型。在 Java 集合中，我們使用 T 表示類型，K 表示鍵，V 表示值。
+>E - Element (used extensively by the Java Collections Framework, for example ArrayList, Set etc.)
+>N - Number
+>S,U,V etc. - 2nd, 3rd, 4th types
 
 ## Bounded
 
